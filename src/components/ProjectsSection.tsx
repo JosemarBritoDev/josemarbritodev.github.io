@@ -28,10 +28,10 @@ export function ProjectsSection({ focus }: { focus: FocusArea }) {
   return (
     <section
       id="projetos"
-      className="scroll-mt-24 border-t border-border/60 py-16 sm:py-20 print:border-0 print:py-2"
+      className="scroll-mt-24 border-t border-border/60 py-12 md:py-16 print:border-0 print:py-2"
     >
       <Container>
-        <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+        <div className="mb-8 flex flex-col gap-5 md:mb-10 md:flex-row md:items-end md:justify-between print:mb-0">
           <Reveal>
             <SectionHeading
               kicker="Projetos em destaque"
@@ -58,7 +58,7 @@ export function ProjectsSection({ focus }: { focus: FocusArea }) {
         </div>
 
         <LayoutGroup id="projects-grid">
-          <div className="projects-grid mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 print:mt-3">
+          <div className="projects-grid grid grid-cols-1 gap-4 md:grid-cols-2 print:mt-3">
             {sortedProjects.map((project, index) => {
               const highlighted = isPriorityForFocus(project, focus);
               const isPrivate = project.status === "private";
@@ -193,7 +193,7 @@ export function ProjectsSection({ focus }: { focus: FocusArea }) {
             href={profile.company.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="no-print group mt-5 flex flex-col gap-3 rounded-2xl border border-border bg-surface/50 p-4 transition-colors hover:border-accent/40 sm:flex-row sm:items-center sm:justify-between sm:px-5 print:mt-2 print:p-2"
+            className="no-print group mt-6 flex flex-col gap-3 rounded-2xl border border-border bg-surface/50 p-4 transition-colors hover:border-accent/40 sm:flex-row sm:items-center sm:justify-between sm:px-5 print:mt-2 print:p-2"
           >
             <span className="flex items-center gap-3">
               <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-accent/25 bg-accent/10 text-accent">

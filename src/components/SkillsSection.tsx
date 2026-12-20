@@ -35,10 +35,10 @@ export function SkillsSection({ focus }: { focus: FocusArea }) {
   return (
     <section
       id="competencias"
-      className="scroll-mt-24 border-t border-border/60 py-16 sm:py-20 print:border-0 print:py-2"
+      className="scroll-mt-24 border-t border-border/60 py-12 md:py-16 print:border-0 print:py-2"
     >
       <Container>
-        <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+        <div className="mb-8 flex flex-col gap-5 md:mb-10 md:flex-row md:items-end md:justify-between print:mb-0">
           <Reveal>
             <SectionHeading
               kicker="Matriz de competências"
@@ -65,7 +65,7 @@ export function SkillsSection({ focus }: { focus: FocusArea }) {
         </div>
 
         <LayoutGroup id="skills-grid">
-          <div className="skills-grid mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 print:mt-3">
+          <div className="skills-grid grid grid-cols-1 gap-4 md:grid-cols-2 print:mt-3">
             {sortedGroups.map((group, index) => {
               const Icon = skillIcons[group.icon];
               const highlighted = isPriorityForFocus(group, focus);

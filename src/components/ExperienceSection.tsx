@@ -25,18 +25,19 @@ export function ExperienceSection() {
   return (
     <section
       id="experiencia"
-      className="scroll-mt-24 border-t border-border/60 py-16 sm:py-20 print:border-0 print:py-2"
+      className="scroll-mt-24 border-t border-border/60 py-12 md:py-16 print:border-0 print:py-2"
     >
       <Container>
         <Reveal>
           <SectionHeading
+            className="mb-8 md:mb-10"
             kicker="Trajetória profissional"
             title="Experiência em campo e em liderança"
             description="Mais de 10 anos atuando em infraestrutura, telecomunicações e operações críticas, com foco em diagnóstico, estabilidade e cumprimento de SLAs."
           />
         </Reveal>
 
-        <ol className="relative mt-9 space-y-4 before:absolute before:left-[7px] before:top-4 before:h-[calc(100%-2rem)] before:w-px before:bg-border sm:mt-10 print:mt-3 print:before:hidden">
+        <ol className="relative space-y-4 before:absolute before:left-[7px] before:top-4 before:h-[calc(100%-2rem)] before:w-px before:bg-border print:mt-3 print:before:hidden">
           {profile.experiences.map((experience, index) => {
             const isOpen = openId === experience.id;
             const panelId = `experience-panel-${experience.id}`;

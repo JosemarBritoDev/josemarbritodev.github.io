@@ -276,7 +276,7 @@ export const profile: Profile = {
       icon: "bot",
       skills: [
         "Automação de Processos com IA (Agentes e APIs LLM)",
-        "Integração de Gateways de Pagamento (Asaas) e APIs WhatsApp (WPPConnect)",
+        "Pagamentos (Asaas) & WhatsApp (WPPConnect)",
         "Gestão de Equipes Técnicas",
         "Processos Administrativos e SLA",
       ],

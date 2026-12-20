@@ -33,7 +33,7 @@ export function Hero() {
   return (
     <section
       id="sobre"
-      className="relative overflow-hidden pb-9 pt-28 sm:pt-32 lg:pb-12 lg:pt-36 print:overflow-visible print:pb-1 print:pt-0"
+      className="relative overflow-hidden pb-8 pt-24 lg:pb-9 print:overflow-visible print:pb-1 print:pt-0"
     >
       <div
         aria-hidden="true"
@@ -72,13 +72,13 @@ export function Hero() {
             </Reveal>
 
             <Reveal delay={0.1} className="order-4 lg:order-none">
-              <p className="mt-5 max-w-2xl text-sm leading-6 text-muted-strong sm:text-base sm:leading-[1.8] print:text-[10pt] print:leading-normal">
+              <p className="mt-4 max-w-2xl text-sm leading-6 text-muted-strong sm:text-base sm:leading-[1.7] print:text-[10pt] print:leading-normal">
                 {profile.summary}
               </p>
             </Reveal>
 
             <Reveal delay={0.15} className="order-5 lg:order-none">
-              <div className="no-print mt-7 flex flex-wrap items-center gap-3">
+              <div className="no-print mt-5 flex flex-wrap items-center gap-3">
                 <a
                   href={profile.resumeUrl}
                   download
@@ -136,7 +136,7 @@ export function Hero() {
             </Reveal>
 
             <Reveal delay={0.2} className="order-6 lg:order-none">
-              <ul className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-muted sm:mt-6 sm:text-[13px]">
+              <ul className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-muted sm:mt-5 sm:text-[13px]">
                 <li className="inline-flex items-center gap-1.5">
                   <MapPin
                     className="h-3.5 w-3.5 shrink-0 text-accent"
@@ -166,7 +166,7 @@ export function Hero() {
 
           <Reveal
             delay={0.12}
-            className="hero-avatar relative order-3 mx-auto mb-2 mt-3 w-full max-w-[300px] sm:max-w-[330px] lg:order-none lg:mb-0 lg:mt-0 lg:max-w-[360px] print:order-none print:mb-0 print:mt-0"
+            className="hero-avatar relative order-3 mx-auto mb-1 mt-2 w-full max-w-[280px] sm:max-w-[300px] lg:order-none lg:mb-0 lg:mt-0 lg:max-w-[330px] print:order-none print:mb-0 print:mt-0"
           >
             <div className="relative">
               <div
@@ -174,15 +174,15 @@ export function Hero() {
                 className="site-decor absolute -inset-3 -z-10 rounded-[2rem] bg-gradient-to-br from-accent/25 via-accent-secondary/15 to-transparent blur-2xl"
               />
 
-              <div className="hero-photo-card relative overflow-hidden rounded-[1.75rem] border border-border bg-card p-2 shadow-card">
-                <div className="relative aspect-[4/5] overflow-hidden rounded-[1.35rem] bg-surface">
+              <div className="hero-photo-card relative overflow-hidden rounded-[1.65rem] border border-border bg-card p-1.5 shadow-card">
+                <div className="relative aspect-[4/5] overflow-hidden rounded-[1.3rem] bg-surface">
                   <Image
                     src={profile.avatarUrl}
                     alt={`Foto profissional de ${profile.name}`}
                     width={492}
                     height={656}
                     priority
-                    sizes="(max-width: 640px) 300px, 360px"
+                    sizes="(max-width: 640px) 280px, 330px"
                     className="h-full w-full object-cover object-top"
                   />
                   <div
@@ -228,7 +228,7 @@ export function Hero() {
           </Reveal>
         </div>
 
-        <div className="stats-grid mt-14 grid grid-cols-2 gap-3 sm:mt-16 sm:gap-4 lg:grid-cols-4 print:mt-3">
+        <div className="stats-grid mt-9 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-4 lg:grid-cols-4 print:mt-3">
           {profile.stats.map((stat, index) => {
             const Icon = statIcons[stat.icon];
             return (

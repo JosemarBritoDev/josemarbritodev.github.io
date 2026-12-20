@@ -38,7 +38,7 @@ export function FocusBar({
   return (
     <section
       aria-label="Perfil de foco"
-      className="no-print relative z-10 -mt-3 pb-2 sm:-mt-4"
+      className="no-print relative z-10 -mt-4 pb-1 sm:-mt-5"
     >
       <Container>
         <div className="rounded-2xl border border-border bg-card/80 p-3 shadow-card backdrop-blur-xl sm:p-4">

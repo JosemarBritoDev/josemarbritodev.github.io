@@ -66,7 +66,7 @@ export function ContactSection() {
   return (
     <section
       id="contato"
-      className="scroll-mt-24 border-t border-border/60 py-16 sm:py-20 print:border-0 print:py-2"
+      className="scroll-mt-24 border-t border-border/60 py-12 md:py-16 print:border-0 print:py-2"
     >
       <Container>
         <Reveal>

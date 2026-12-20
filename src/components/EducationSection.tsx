@@ -15,18 +15,19 @@ export function EducationSection() {
   return (
     <section
       id="formacao"
-      className="scroll-mt-24 border-t border-border/60 py-16 sm:py-20 print:border-0 print:py-2"
+      className="scroll-mt-24 border-t border-border/60 py-12 md:py-16 print:border-0 print:py-2"
     >
       <Container>
         <Reveal>
           <SectionHeading
+            className="mb-8 md:mb-10"
             kicker="Formação & certificações"
             title="Base acadêmica e atualização contínua"
             description="Quatro formações concluídas e certificações recentes em Inteligência Artificial, redes, Python e desenvolvimento."
           />
         </Reveal>
 
-        <div className="edu-layout mt-8 grid grid-cols-1 gap-6 lg:grid-cols-[1.08fr_0.92fr] print:mt-3 print:gap-4">
+        <div className="edu-layout grid grid-cols-1 gap-6 lg:grid-cols-[1.08fr_0.92fr] print:mt-3 print:gap-4">
           <div>
             <div className="flex items-center justify-between gap-3">
               <h3 className="flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.12em] text-foreground">
