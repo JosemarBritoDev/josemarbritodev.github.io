@@ -1,0 +1,324 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 248 250 252;
+  --foreground: 15 23 42;
+  --card: 255 255 255;
+  --surface: 241 245 249;
+  --border: 226 232 240;
+  --muted: 100 116 139;
+  --muted-strong: 51 65 85;
+  --accent: 8 145 178;
+  --accent-secondary: 124 58 237;
+  color-scheme: light;
+}
+
+.dark {
+  --background: 11 15 25;
+  --foreground: 241 245 249;
+  --card: 17 24 39;
+  --surface: 15 21 34;
+  --border: 31 41 55;
+  --muted: 148 163 184;
+  --muted-strong: 203 213 225;
+  --accent: 34 211 238;
+  --accent-secondary: 167 139 250;
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.75rem;
+  background-color: rgb(var(--background));
+}
+
+body {
+  background-color: rgb(var(--background));
+  color: rgb(var(--foreground));
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+::selection {
+  background-color: rgb(var(--accent) / 0.28);
+  color: rgb(var(--foreground));
+}
+
+:focus-visible {
+  outline: 2px solid rgb(var(--accent));
+  outline-offset: 3px;
+}
+
+/* Padrão de grade técnico usado no fundo do hero e em detalhes */
+.bg-grid {
+  background-image:
+    linear-gradient(
+      to right,
+      rgb(var(--border) / 0.55) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      rgb(var(--border) / 0.55) 1px,
+      transparent 1px
+    );
+  background-size: 52px 52px;
+}
+
+.mask-hero {
+  -webkit-mask-image: radial-gradient(
+    ellipse 80% 72% at 50% 0%,
+    #000 30%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 80% 72% at 50% 0%,
+    #000 30%,
+    transparent 100%
+  );
+}
+
+.text-gradient {
+  background-image: linear-gradient(
+    100deg,
+    rgb(var(--accent)) 0%,
+    rgb(var(--accent-secondary)) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Accordion com transição suave de altura sem medir o conteúdo via JS */
+.accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.accordion-panel[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+
+.accordion-panel > div {
+  overflow: hidden;
+}
+
+/* Scrollbar discreta em telas desktop */
+@media (min-width: 1024px) {
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: rgb(var(--background));
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgb(var(--border));
+    border-radius: 999px;
+    border: 2px solid rgb(var(--background));
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgb(var(--muted) / 0.55);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .accordion-panel {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   Impressão / Salvar como PDF: renderiza um currículo limpo em fundo branco
+   ========================================================================== */
+@media print {
+  @page {
+    size: A4;
+    margin: 11mm 12mm;
+  }
+
+  :root,
+  .dark {
+    --background: 255 255 255 !important;
+    --foreground: 15 23 42 !important;
+    --card: 255 255 255 !important;
+    --surface: 248 250 252 !important;
+    --border: 203 213 225 !important;
+    --muted: 71 85 105 !important;
+    --muted-strong: 30 41 59 !important;
+    --accent: 14 116 144 !important;
+    --accent-secondary: 109 40 215 !important;
+    color-scheme: light !important;
+  }
+
+  html {
+    font-size: 9.6pt;
+    scroll-behavior: auto !important;
+    background: #ffffff !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    transition: none !important;
+  }
+
+  /* Elementos de interface não fazem parte do currículo impresso */
+  header,
+  footer,
+  nav,
+  .no-print,
+  [data-print="hide"] {
+    display: none !important;
+  }
+
+  main {
+    padding-top: 0 !important;
+  }
+
+  section {
+    padding-top: 0.5rem !important;
+    padding-bottom: 0.5rem !important;
+    border-color: #cbd5e1 !important;
+  }
+
+  .site-decor {
+    display: none !important;
+  }
+
+  /* Garante que animações de entrada/scroll não escondam conteúdo no PDF */
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+
+  .accordion-panel,
+  .accordion-panel[data-open="false"] {
+    grid-template-rows: 1fr !important;
+    transition: none !important;
+  }
+
+  .accordion-panel > div {
+    overflow: visible !important;
+  }
+
+  .backdrop-blur,
+  .backdrop-blur-md,
+  .backdrop-blur-xl {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  .shadow-glow,
+  .shadow-card,
+  .shadow-2xl,
+  .shadow-xl,
+  .shadow-lg,
+  .shadow-md {
+    box-shadow: none !important;
+  }
+
+  a {
+    color: inherit !important;
+    text-decoration: none !important;
+  }
+
+  /* Layout compacto em duas colunas no papel */
+  .hero-layout {
+    grid-template-columns: minmax(0, 1fr) 120px !important;
+    gap: 1.25rem !important;
+    align-items: start !important;
+  }
+
+  .hero-avatar {
+    width: 120px !important;
+    max-width: 120px !important;
+    margin: 0 !important;
+  }
+
+  .hero-avatar img {
+    object-fit: cover !important;
+    object-position: top !important;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 0.45rem !important;
+    margin-top: 0.7rem !important;
+  }
+
+  .skills-grid,
+  .projects-grid,
+  .edu-layout,
+  .contact-layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 0.55rem !important;
+    margin-top: 0.65rem !important;
+  }
+
+  article,
+  .section-heading,
+  .print-break-avoid {
+    break-inside: avoid;
+  }
+
+  .section-heading {
+    break-after: avoid;
+    margin-bottom: 0.15rem;
+  }
+
+  .contact-card {
+    break-inside: avoid;
+  }
+
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+
+  /* No papel, títulos com gradiente viram texto sólido de alto contraste */
+  .text-gradient {
+    background-image: none !important;
+    color: #0f172a !important;
+    -webkit-text-fill-color: #0f172a !important;
+  }
+
+  /* Cores de status precisam de contraste no papel (fundo branco) */
+  [class*="dark:text-emerald-300"],
+  .dark [class*="dark:text-emerald-300"] {
+    color: #047857 !important;
+  }
+
+  [class*="dark:text-amber-300"],
+  .dark [class*="dark:text-amber-300"] {
+    color: #b45309 !important;
+  }
+
+  .project-card {
+    padding: 0.75rem !important;
+  }
+
+  .print-url::after {
+    content: " (" attr(href) ")";
+    font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+    font-size: 0.72em;
+    color: #475569 !important;
+    word-break: break-all;
+  }
+
+  .print-page-break {
+    break-before: page;
+  }
+}
