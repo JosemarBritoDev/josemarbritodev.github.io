@@ -364,7 +364,7 @@ export const profile: Profile = {
         "Auth.js",
         "Tailwind CSS",
       ],
-      url: "https://atosoffice.vercel.app/",
+      url: "https://atosoffice.com/",
       status: "live",
       statusLabel: "Em produção",
       focusRank: { overview: 1, infra: 3, fullstack: 1 },
