@@ -107,7 +107,7 @@ export function ContactSection() {
                       className="h-1.5 w-1.5 rounded-full bg-emerald-400"
                       aria-hidden="true"
                     />
-                    Disponível para novos desafiosssss
+                    Disponível para novos desafios
                   </span>
                   <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background/60 px-2.5 py-1">
                     <MapPin
