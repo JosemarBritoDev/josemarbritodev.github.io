@@ -208,19 +208,7 @@ export function Hero() {
                     aria-hidden="true"
                   />
                   <span className="font-mono text-[10px] font-medium text-muted-strong">
-                    Linux · Docker · MikroTik
-                  </span>
-                </div>
-              </div>
-
-              <div className="no-print absolute -right-2 bottom-8 hidden rounded-xl border border-border bg-card/95 px-3 py-2 shadow-lg backdrop-blur sm:block lg:-right-6">
-                <div className="flex items-center gap-2">
-                  <span className="relative flex h-2 w-2">
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
-                    <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
-                  </span>
-                  <span className="font-mono text-[10px] font-medium text-muted-strong">
-                    Disponível · Início imediato
+                    Full Stack · DevOps · SaaS
                   </span>
                 </div>
               </div>
