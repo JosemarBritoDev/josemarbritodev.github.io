@@ -3,6 +3,8 @@
 @tailwind utilities;
 
 :root {
+  --font-inter: "Inter";
+  --font-jetbrains-mono: "JetBrains Mono";
   --background: 248 250 252;
   --foreground: 15 23 42;
   --card: 255 255 255;

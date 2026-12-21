@@ -1,24 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
 import type { ReactNode } from "react";
 import { MotionProvider } from "@/components/MotionProvider";
 import { profile } from "@/data/profile";
 import "./globals.css";
 
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-jetbrains-mono",
-  display: "swap",
-  weight: ["400", "500", "600", "700"],
-});
-
-const siteUrl = "https://josemarbritodev.github.io";
+const siteUrl = "https://curriculo.britoscode.tech";
 const siteTitle =
   "Josemar Brito | Infraestrutura de TI, Redes & Full Stack";
 const siteDescription =
@@ -96,12 +82,18 @@ const themeInitScript = `(function(){try{var t=localStorage.getItem("theme");var
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html
-      lang="pt-BR"
-      className={`dark ${inter.variable} ${jetbrainsMono.variable}`}
-      suppressHydrationWarning
-    >
+    <html lang="pt-BR" className="dark" suppressHydrationWarning>
       <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+          rel="stylesheet"
+        />
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <noscript>
           <style>{`[data-reveal]{opacity:1!important;transform:none!important}.accordion-panel{grid-template-rows:1fr!important}`}</style>

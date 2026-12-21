@@ -11,8 +11,8 @@ const personSchema = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: profile.name,
-  url: "https://josemarbritodev.github.io/",
-  image: "https://josemarbritodev.github.io/minhafoto.jpg",
+  url: "https://curriculo.britoscode.tech/",
+  image: "https://curriculo.britoscode.tech/minhafoto.jpg",
   jobTitle:
     "Analista de Infraestrutura de TI, Redes & Telecom | Full Stack & DevOps",
   email: `mailto:${profile.email}`,

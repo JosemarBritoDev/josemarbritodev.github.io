@@ -1,6 +1,6 @@
 # Josemar Brito — Portfólio & Currículo Digital
 
-Site pessoal e currículo digital interativo de **Josemar Brito** — Analista de Infraestrutura de TI, Redes & Telecom | Full Stack & DevOps — publicado em [josemarbritodev.github.io](https://josemarbritodev.github.io).
+Site pessoal e currículo digital interativo de **Josemar Brito** — Analista de Infraestrutura de TI, Redes & Telecom | Full Stack & DevOps — publicado em [curriculo.britoscode.tech](https://curriculo.britoscode.tech).
 
 > Este projeto é focado na apresentação profissional de Josemar Brito para recrutadores, gestores de TI e parceiros. O catálogo de produtos e soluções SaaS da empresa fica em [britoscode.tech](https://britoscode.tech).
 
@@ -13,7 +13,7 @@ Site pessoal e currículo digital interativo de **Josemar Brito** — Analista d
 - **Tailwind CSS 3** com Dark Mode padrão (`#0B0F19`) e alternância para Light Mode
 - **Framer Motion** para animações sutis de entrada e reordenação
 - **Lucide React** para ícones
-- **next/font/google**: `Inter` (texto) e `JetBrains Mono` (dados técnicos, datas e tags)
+- **Google Fonts** via `<link>` direto no layout: `Inter` (texto) e `JetBrains Mono` (dados técnicos, datas e tags), sem dependência do `next/font/google` no build
 - **GitHub Actions** para build e deploy automático no GitHub Pages
 
 ## Recursos
@@ -32,6 +32,7 @@ Site pessoal e currículo digital interativo de **Josemar Brito** — Analista d
 ```text
 ├── .github/workflows/deploy.yml   # CI/CD para GitHub Pages
 ├── public/
+│   ├── CNAME                       # Subdomínio customizado do GitHub Pages
 │   ├── minhafoto.jpg               # Foto profissional
 │   ├── Curriculo_Atualizado.pdf   # Currículo para download
 │   └── .nojekyll                  # Evita processamento Jekyll no Pages
@@ -99,6 +100,8 @@ O workflow `.github/workflows/deploy.yml` roda a cada push na branch `main`:
 3. Publica o artefato no GitHub Pages.
 
 **Configuração inicial (uma única vez):** no repositório do GitHub, acesse **Settings → Pages → Build and deployment → Source** e selecione **GitHub Actions**. Depois, faça push na `main` ou rode o workflow manualmente em **Actions → Deploy to GitHub Pages → Run workflow**.
+
+O subdomínio customizado `curriculo.britoscode.tech` é publicado a partir do arquivo `public/CNAME`, copiado automaticamente para `out/CNAME` na exportação estática. No provedor de DNS, configure um registro `CNAME` para `curriculo` apontando para `josemarbritodev.github.io` e mantenha o domínio personalizado configurado em **Settings → Pages → Custom domain**.
 
 ## Regenerar o PDF do currículo
 
