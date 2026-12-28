@@ -175,12 +175,13 @@ body {
     transition: none !important;
   }
 
-  /* Elementos de interface não fazem parte do currículo impresso */
+  /* Navbar, rodapé, botões de ação e seletor de perfil ficam fora do PDF */
   header,
   footer,
   nav,
   .no-print,
-  [data-print="hide"] {
+  [data-print="hide"],
+  [aria-label="Perfil de foco"] {
     display: none !important;
   }
 
@@ -269,15 +270,19 @@ body {
   }
 
   .projects-grid {
+    display: grid !important;
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
     gap: 0.75rem !important;
     margin-top: 0.65rem !important;
   }
 
   article,
+  .project-card,
+  .projects-grid > *,
   .section-heading,
   .print-break-avoid {
     break-inside: avoid;
+    page-break-inside: avoid;
   }
 
   .section-heading {

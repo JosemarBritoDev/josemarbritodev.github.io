@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import { profile } from "@/data/profile";
 import { CopyEmailButton } from "./CopyEmailButton";
+import { PrintResumeButton } from "./PrintResumeButton";
 import { Reveal } from "./Reveal";
 import { Container } from "./ui";
 import {
@@ -135,14 +136,10 @@ export function ContactSection() {
                     <WhatsAppIcon className="h-[18px] w-[18px]" />
                     Falar no WhatsApp
                   </a>
-                  <a
-                    href={profile.resumeUrl}
-                    download
-                    className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-border bg-card px-5 text-sm font-medium text-foreground transition-colors hover:border-accent/45 hover:text-accent"
-                  >
+                  <PrintResumeButton className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-border bg-card px-5 text-sm font-medium text-foreground transition-colors hover:border-accent/45 hover:text-accent">
                     <Download className="h-4 w-4" aria-hidden="true" />
                     Baixar Currículo (PDF)
-                  </a>
+                  </PrintResumeButton>
                 </div>
               </div>
 

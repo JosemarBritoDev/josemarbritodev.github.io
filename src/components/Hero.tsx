@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { profile, type StatIcon } from "@/data/profile";
 import { CopyEmailButton } from "./CopyEmailButton";
+import { PrintResumeButton } from "./PrintResumeButton";
 import { Reveal } from "./Reveal";
 import { Container } from "./ui";
 import {
@@ -79,14 +80,10 @@ export function Hero() {
 
             <Reveal delay={0.15} className="order-5 lg:order-none">
               <div className="no-print mt-5 flex flex-wrap items-center gap-3">
-                <a
-                  href={profile.resumeUrl}
-                  download
-                  className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-accent px-5 text-sm font-semibold text-white shadow-glow transition-all duration-200 hover:bg-accent/90 active:scale-[0.98] dark:text-slate-950"
-                >
+                <PrintResumeButton className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-accent px-5 text-sm font-semibold text-white shadow-glow transition-all duration-200 hover:bg-accent/90 active:scale-[0.98] dark:text-slate-950">
                   <Download className="h-4 w-4" aria-hidden="true" />
                   Baixar Currículo (PDF)
-                </a>
+                </PrintResumeButton>
 
                 <CopyEmailButton />
 

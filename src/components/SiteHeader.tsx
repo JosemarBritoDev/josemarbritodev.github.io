@@ -5,6 +5,7 @@ import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import { ArrowUpRight, Download, Menu, X } from "lucide-react";
 import { profile } from "@/data/profile";
 import { cn } from "@/lib/utils";
+import { PrintResumeButton } from "./PrintResumeButton";
 import { Container } from "./ui";
 import { ThemeToggle } from "./ThemeToggle";
 
@@ -115,14 +116,10 @@ export function SiteHeader() {
 
         <div className="flex items-center gap-2">
           <ThemeToggle />
-          <a
-            href={profile.resumeUrl}
-            download
-            className="hidden h-9 items-center justify-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-4 text-xs font-semibold text-accent transition-colors hover:bg-accent/20 sm:inline-flex"
-          >
+          <PrintResumeButton className="hidden h-9 items-center justify-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-4 text-xs font-semibold text-accent transition-colors hover:bg-accent/20 sm:inline-flex">
             <Download className="h-3.5 w-3.5" aria-hidden="true" />
             Currículo
-          </a>
+          </PrintResumeButton>
           <button
             type="button"
             aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}
@@ -180,15 +177,13 @@ export function SiteHeader() {
                 })}
               </nav>
 
-              <a
-                href={profile.resumeUrl}
-                download
-                onClick={() => setMenuOpen(false)}
+              <PrintResumeButton
+                onBeforePrint={() => setMenuOpen(false)}
                 className="mt-4 flex h-11 items-center justify-center gap-2 rounded-xl bg-accent px-4 text-sm font-semibold text-white dark:text-slate-950"
               >
                 <Download className="h-4 w-4" aria-hidden="true" />
                 Baixar Currículo (PDF)
-              </a>
+              </PrintResumeButton>
             </Container>
           </motion.div>
         ) : null}
