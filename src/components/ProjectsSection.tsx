@@ -58,7 +58,7 @@ export function ProjectsSection({ focus }: { focus: FocusArea }) {
         </div>
 
         <LayoutGroup id="projects-grid">
-          <div className="projects-grid grid grid-cols-1 gap-4 md:grid-cols-2 print:mt-3">
+          <div className="projects-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 print:grid-cols-3 print:gap-3">
             {sortedProjects.map((project, index) => {
               const highlighted = isPriorityForFocus(project, focus);
               const isPrivate = project.status === "private";
@@ -77,7 +77,7 @@ export function ProjectsSection({ focus }: { focus: FocusArea }) {
                   <Reveal delay={index * 0.05} className="h-full">
                     <article
                       className={cn(
-                        "project-card relative flex h-full flex-col overflow-hidden rounded-2xl border bg-card p-5 transition-[border-color,box-shadow] duration-300 sm:p-6 print:p-3",
+                        "project-card relative flex h-full flex-col justify-between break-inside-avoid overflow-hidden rounded-2xl border bg-card p-4 transition-[border-color,box-shadow] duration-300 md:p-5 print:p-3",
                         highlighted
                           ? "border-accent/45 shadow-glow"
                           : "border-border",
@@ -90,64 +90,66 @@ export function ProjectsSection({ focus }: { focus: FocusArea }) {
                         />
                       ) : null}
 
-                      <div className="flex items-center justify-between gap-3">
-                        <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.1em] text-muted-strong">
-                          <CategoryIcon
-                            className="h-3 w-3 text-accent"
-                            aria-hidden="true"
-                          />
-                          {project.category}
-                        </span>
-
-                        {highlighted ? (
-                          <span className="no-print inline-flex shrink-0 items-center gap-1 rounded-full border border-accent/30 bg-accent/10 px-2 py-1 font-mono text-[9px] font-medium uppercase tracking-[0.12em] text-accent">
-                            <Sparkles className="h-2.5 w-2.5" aria-hidden="true" />
-                            Foco
-                          </span>
-                        ) : (
-                          <span
-                            aria-hidden="true"
-                            className="font-mono text-[10px] tracking-widest text-muted/50"
-                          >
-                            {String(index + 1).padStart(2, "0")}
-                          </span>
-                        )}
-                      </div>
-
-                      <div className="mt-5 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-                        <h3 className="text-xl font-semibold tracking-tight text-foreground sm:text-[1.35rem]">
-                          {project.name}
-                        </h3>
-                        {!isPrivate ? (
-                          <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.1em] text-emerald-700 dark:text-emerald-300">
-                            <span
-                              className="h-1.5 w-1.5 rounded-full bg-emerald-400"
+                      <div>
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="inline-flex min-w-0 items-center gap-1.5 rounded-full border border-border bg-surface px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.08em] text-muted-strong">
+                            <CategoryIcon
+                              className="h-3 w-3 shrink-0 text-accent"
                               aria-hidden="true"
                             />
-                            {project.statusLabel}
+                            <span className="truncate">{project.category}</span>
                           </span>
-                        ) : null}
+
+                          {highlighted ? (
+                            <span className="no-print inline-flex shrink-0 items-center gap-1 rounded-full border border-accent/30 bg-accent/10 px-2 py-0.5 font-mono text-[9px] font-medium uppercase tracking-[0.1em] text-accent">
+                              <Sparkles className="h-2.5 w-2.5" aria-hidden="true" />
+                              Foco
+                            </span>
+                          ) : (
+                            <span
+                              aria-hidden="true"
+                              className="shrink-0 font-mono text-[10px] tracking-widest text-muted/50"
+                            >
+                              {String(index + 1).padStart(2, "0")}
+                            </span>
+                          )}
+                        </div>
+
+                        <div className="mt-3 flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5">
+                          <h3 className="text-base font-semibold tracking-tight text-foreground sm:text-lg">
+                            {project.name}
+                          </h3>
+                          {!isPrivate ? (
+                            <span className="inline-flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.08em] text-emerald-700 dark:text-emerald-300">
+                              <span
+                                className="h-1.5 w-1.5 rounded-full bg-emerald-400"
+                                aria-hidden="true"
+                              />
+                              {project.statusLabel}
+                            </span>
+                          ) : null}
+                        </div>
+
+                        <p className="mt-1.5 text-xs leading-relaxed text-muted-strong">
+                          {project.description}
+                        </p>
+
+                        <ul
+                          aria-label={`Stack do projeto ${project.name}`}
+                          className="mt-3 flex flex-wrap gap-1.5 print:mt-2"
+                        >
+                          {project.stack.map((technology) => (
+                            <li
+                              key={technology}
+                              className="rounded-md border border-border bg-surface/70 px-1.5 py-0.5 font-mono text-[10px] text-muted print:px-1 print:py-0.5 print:text-[7pt]"
+                            >
+                              {technology}
+                            </li>
+                          ))}
+                        </ul>
                       </div>
 
-                      <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-strong">
-                        {project.description}
-                      </p>
-
-                      <ul
-                        aria-label={`Stack do projeto ${project.name}`}
-                        className="mt-5 flex flex-wrap gap-1.5 print:mt-2"
-                      >
-                        {project.stack.map((technology) => (
-                          <li
-                            key={technology}
-                            className="rounded-md border border-border bg-surface/70 px-2 py-1 font-mono text-[10.5px] text-muted print:px-1.5 print:py-0.5 print:text-[7.5pt]"
-                          >
-                            {technology}
-                          </li>
-                        ))}
-                      </ul>
-
-                      <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-border/70 pt-4 print:mt-3 print:pt-2">
+                      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-border/70 pt-3 print:mt-2 print:pt-1.5">
                         {project.url ? (
                           <>
                             <a
@@ -155,26 +157,26 @@ export function ProjectsSection({ focus }: { focus: FocusArea }) {
                               target="_blank"
                               rel="noopener noreferrer"
                               aria-label={`Abrir o projeto ${project.name} em nova aba`}
-                              className="print-url inline-flex items-center gap-1.5 text-sm font-semibold text-accent transition-colors hover:text-accent/80"
+                              className="print-url inline-flex items-center gap-1 text-xs font-semibold text-accent transition-colors hover:text-accent/80"
                             >
                               Ver projeto
                               <ArrowUpRight
-                                className="h-4 w-4"
+                                className="h-3.5 w-3.5"
                                 aria-hidden="true"
                               />
                             </a>
-                            <span className="no-print hidden items-center gap-1.5 font-mono text-[10.5px] text-muted sm:inline-flex">
+                            <span className="no-print hidden items-center gap-1 font-mono text-[10px] text-muted sm:inline-flex">
                               <Globe className="h-3 w-3" aria-hidden="true" />
                               {getHostname(project.url)}
                             </span>
                           </>
                         ) : (
                           <>
-                            <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.06em] text-amber-700 dark:text-amber-300">
+                            <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 font-mono text-[9px] font-medium uppercase tracking-[0.05em] text-amber-700 dark:text-amber-300">
                               <Lock className="h-3 w-3" aria-hidden="true" />
                               {project.statusLabel}
                             </span>
-                            <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-muted">
+                            <span className="font-mono text-[9px] uppercase tracking-[0.08em] text-muted">
                               Acesso restrito
                             </span>
                           </>

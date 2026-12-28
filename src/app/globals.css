@@ -261,11 +261,16 @@ body {
   }
 
   .skills-grid,
-  .projects-grid,
   .edu-layout,
   .contact-layout {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     gap: 0.55rem !important;
+    margin-top: 0.65rem !important;
+  }
+
+  .projects-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 0.75rem !important;
     margin-top: 0.65rem !important;
   }
 
